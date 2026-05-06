@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friction Settings</title>
+    <link rel="stylesheet" href="options-styles.css">
+</head>
+
+<body>
+    <div class="settings-container">
+        <header class="settings-header">
+            <h1>⚙️ Friction Settings</h1>
+            <p>Customize your intentional browsing experience</p>
+        </header>
+
+        <!-- Websites Section -->
+        <section class="settings-section">
+            <h2>🌐 Websites to Monitor</h2>
+            <p class="section-description">Add or remove websites where Friction should appear</p>
+
+            <div class="websites-list" id="websitesList">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="add-website-form">
+                <input type="text" id="newWebsite" placeholder="example.com (without http://)" class="input-field">
+                <button id="addWebsiteBtn" class="button button-primary">+ Add Website</button>
+            </div>
+        </section>
+
+        <!-- Questions Section -->
+        <section class="settings-section">
+            <h2>❓ Custom Questions</h2>
+            <p class="section-description">Personalize the questions users see</p>
+
+            <div class="questions-container">
+                <div class="question-group">
+                    <label>Question 1</label>
+                    <input type="text" id="question1" class="input-field"
+                        placeholder="e.g., Where are you from (internally)?">
+                </div>
+
+                <div class="question-group">
+                    <label>Question 2</label>
+                    <input type="text" id="question2" class="input-field"
+                        placeholder="e.g., Who are you in this moment?">
+                </div>
+
+                <div class="question-group">
+                    <label>Question 3</label>
+                    <input type="text" id="question3" class="input-field"
+                        placeholder="e.g., What is your specific goal right now?">
+                </div>
+            </div>
+        </section>
+
+        <!-- Friction Duration Section -->
+        <section class="settings-section">
+            <h2>⏱️ Friction Duration</h2>
+            <p class="section-description">How long to wait before accessing the site (seconds)</p>
+
+            <div class="friction-control">
+                <input type="range" id="frictionDuration" min="0" max="30" value="3" class="slider">
+                <div class="friction-display">
+                    <span id="frictionValue" class="friction-value">3</span>
+                    <span class="friction-label">seconds</span>
+                </div>
+            </div>
+            <p class="friction-hint">Higher values create more friction and time for reflection</p>
+        </section>
+
+        <!-- Session Timeout Section -->
+        <section class="settings-section">
+            <h2>🕐 Session Timeout</h2>
+            <p class="section-description">How long before session expires (minutes)</p>
+
+            <div class="friction-control">
+                <input type="range" id="sessionTimeout" min="5" max="120" value="30" class="slider">
+                <div class="friction-display">
+                    <span id="sessionValue" class="friction-value">30</span>
+                    <span class="friction-label">minutes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="settings-actions">
+            <button id="saveBtn" class="button button-primary">💾 Save Settings</button>
+            <button id="resetBtn" class="button button-secondary">↺ Reset to Defaults</button>
+            <button id="clearSessionBtn" class="button button-tertiary">🗑️ Clear Current Session</button>
+        </div>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message"></div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
